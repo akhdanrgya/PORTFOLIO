@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Akhdan Anargya Arisadi' }],
   // Ask the Dark Reader extension not to recolour the site.
-  other: { 'darkreader-lock': '' },
+  other: { 'darkreader-lock': 'true' },
   openGraph: {
     title: 'Akhdan Anargya Arisadi — Software Engineer',
     description: 'Portfolio of Akhdan — Software Engineer & Founder of GokilTech',
