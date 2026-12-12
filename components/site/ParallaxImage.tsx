@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { motion, useReducedMotion, useTransform } from 'framer-motion';
+import { motion, useTransform } from 'framer-motion';
 import { useElementProgress } from './Parallax';
 
 type ParallaxImageProps = {
@@ -19,13 +19,12 @@ export default function ParallaxImage({
   className = '',
   priority,
 }: ParallaxImageProps) {
-  const reduceMotion = useReducedMotion();
   const { ref, progress } = useElementProgress<HTMLDivElement>();
-  const y = useTransform(progress, [0, 1], reduceMotion ? ['0%', '0%'] : ['-8%', '8%']);
+  const y = useTransform(progress, [0, 1], ['-12%', '12%']);
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div className="absolute inset-[-10%_0]" style={{ y }}>
+      <motion.div className="absolute inset-[-14%_0]" style={{ y }}>
         <Image
           src={src}
           alt={alt}

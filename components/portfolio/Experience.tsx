@@ -19,7 +19,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
 
   return (
     <section id="experience" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <Parallax axis="x" distance={70}>
+      <Parallax axis="x" distance={64}>
         <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">
           {t('experience.title1')}
           {t('experience.title2')}

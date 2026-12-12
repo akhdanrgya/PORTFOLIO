@@ -27,9 +27,22 @@ export default function AboutSection({ about }: { about: About | null }) {
   ];
 
   return (
-    <section id="about" className="bg-indigo-ink text-paper">
+    <section id="about" className="relative isolate overflow-hidden bg-indigo-ink text-paper">
+      {/* Ghost wordmark sliding sideways behind the content */}
+      <Parallax
+        axis="x"
+        distance={-360}
+        className="pointer-events-none absolute top-10 left-0 -z-10 whitespace-nowrap select-none"
+      >
+        <span
+          className="site-display block text-[22vw] leading-none text-transparent [-webkit-text-stroke:2px_rgba(251,250,247,0.08)]"
+          aria-hidden="true"
+        >
+          Akhdan Anargya Arisadi
+        </span>
+      </Parallax>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
-        <Parallax distance={30} className="lg:col-span-8">
+        <Parallax distance={48} className="lg:col-span-8">
           <h2 className="site-hand mb-6 -rotate-2 text-4xl text-sunflower">
             {t('about.subtitle')}
           </h2>
@@ -59,7 +72,7 @@ export default function AboutSection({ about }: { about: About | null }) {
           </div>
         </Parallax>
 
-        <Parallax distance={-50} className="self-end lg:col-span-4">
+        <Parallax distance={-80} className="self-end lg:col-span-4">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-1">
             {facts.map((fact) => (
               <div key={fact.label} className="border-t border-paper/25 pt-4">

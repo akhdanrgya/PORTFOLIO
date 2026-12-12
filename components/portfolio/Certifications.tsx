@@ -19,7 +19,7 @@ export default function Certifications({ certifications }: { certifications: Cer
 
   return (
     <section id="certifications" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <Parallax axis="x" distance={-70}>
+      <Parallax axis="x" distance={-64}>
         <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.certs.title')}</h2>
       </Parallax>
 
@@ -58,21 +58,23 @@ export default function Certifications({ certifications }: { certifications: Cer
 
           return (
             <li key={cert.id}>
-              {cert.cert_url ? (
-                <a
-                  href={cert.cert_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex h-full items-start gap-4 rounded-3xl border-2 border-indigo-ink p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#1a1530] ${tint}`}
-                >
-                  {body}
-                  <span className="sr-only">{t('certifications.view')}</span>
-                </a>
-              ) : (
-                <div className="flex h-full items-start gap-4 rounded-3xl border-2 border-indigo-ink p-6">
-                  {body}
-                </div>
-              )}
+              <Parallax distance={[40, -40, 80][i % 3]} className="h-full">
+                {cert.cert_url ? (
+                  <a
+                    href={cert.cert_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex h-full items-start gap-4 rounded-3xl border-2 border-indigo-ink p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#1a1530] ${tint}`}
+                  >
+                    {body}
+                    <span className="sr-only">{t('certifications.view')}</span>
+                  </a>
+                ) : (
+                  <div className="flex h-full items-start gap-4 rounded-3xl border-2 border-indigo-ink p-6">
+                    {body}
+                  </div>
+                )}
+              </Parallax>
             </li>
           );
         })}

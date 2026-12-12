@@ -1,13 +1,12 @@
 'use client';
-import { motion, useReducedMotion, useTransform } from 'framer-motion';
+import { motion, useTransform } from 'framer-motion';
 import { useElementProgress } from './Parallax';
 
 /** Giant footer wordmark that rises into place as the page bottom comes into view. */
 export default function ParallaxWordmark() {
-  const reduceMotion = useReducedMotion();
   const { ref, progress } = useElementProgress<HTMLDivElement>(['start end', 'end end']);
-  const y = useTransform(progress, [0, 1], reduceMotion ? ['0%', '0%'] : ['55%', '0%']);
-  const scale = useTransform(progress, [0, 1], reduceMotion ? [1, 1] : [0.85, 1]);
+  const y = useTransform(progress, [0, 1], ['70%', '0%']);
+  const scale = useTransform(progress, [0, 1], [0.75, 1]);
 
   return (
     <div ref={ref} className="overflow-hidden" aria-hidden="true">

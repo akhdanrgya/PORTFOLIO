@@ -69,8 +69,8 @@ export function SkillsMarquee({ skills }: { skills: Skill[] }) {
   const list = skills.length > 0 ? skills : defaultSkills;
 
   return (
-    <Parallax axis="x" distance={-140} rotate={1.5}>
-      <div className="-mx-48 -rotate-1 border-y-2 border-indigo-ink bg-bubblegum py-4 text-indigo-ink sm:py-5">
+    <Parallax axis="x" distance={-224} rotate={1.5}>
+      <div className="-mx-80 -rotate-1 border-y-2 border-indigo-ink bg-bubblegum py-4 text-indigo-ink sm:py-5">
         <Marquee
           speedSeconds={Math.max(24, list.length * 2)}
           items={[
@@ -95,7 +95,7 @@ export default function Skills({ skills }: { skills: Skill[] }) {
 
   return (
     <section id="services" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <Parallax axis="x" distance={-70}>
+      <Parallax axis="x" distance={-64}>
         <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.services.title')}</h2>
       </Parallax>
 

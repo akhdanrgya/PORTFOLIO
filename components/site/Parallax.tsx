@@ -2,7 +2,6 @@
 import { useRef, type ReactNode } from 'react';
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -24,6 +23,11 @@ type ParallaxProps = {
   className?: string;
 };
 
+/**
+ * Scroll-linked parallax stays on even with the OS "reduce motion" setting: it only moves while
+ * the visitor scrolls (the owner asked for it to always show). Autoplaying motion still respects it.
+ */
+
 /** Smoothed 0→1 progress of an element travelling from the bottom to the top of the viewport. */
 export function useElementProgress<T extends HTMLElement>(
   offset: UseScrollOptions['offset'] = ['start end', 'end start'],
@@ -36,23 +40,14 @@ export function useElementProgress<T extends HTMLElement>(
 
 export default function Parallax({
   children,
-  distance = 80,
+  distance = 120,
   axis = 'y',
   rotate = 0,
   className = '',
 }: ParallaxProps) {
-  const reduceMotion = useReducedMotion();
   const { ref, progress } = useElementProgress<HTMLDivElement>();
   const shift = useTransform(progress, [0, 1], [distance, -distance]);
   const spin = useTransform(progress, [0, 1], [-rotate, rotate]);
-
-  if (reduceMotion) {
-    return (
-      <div ref={ref} className={className}>
-        {children}
-      </div>
-    );
-  }
 
   return (
     <motion.div

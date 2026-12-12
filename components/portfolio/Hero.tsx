@@ -2,7 +2,7 @@
 import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import type { About } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useIntroReady } from '@/components/site/IntroContext';
@@ -14,7 +14,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export default function Hero({ about }: { about: About | null }) {
   const { t } = useLanguage();
   const ready = useIntroReady();
-  const reduceMotion = useReducedMotion();
   const constraintsRef = useRef<HTMLElement>(null);
 
   const lines = [t('v3.hero.line1'), t('v3.hero.line2'), t('v3.hero.line3')];
@@ -26,14 +25,14 @@ export default function Hero({ about }: { about: About | null }) {
     offset: ['start start', 'end start'],
   });
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
-  const depth = (px: number) => (reduceMotion ? 0 : px);
-  const contentY = useTransform(progress, [0, 1], [0, depth(220)]);
-  const contentOpacity = useTransform(progress, [0, 0.8], [1, reduceMotion ? 1 : 0.15]);
-  const stickerY = useTransform(progress, [0, 1], [0, depth(-320)]);
-  const stickerRotate = useTransform(progress, [0, 1], [0, depth(14)]);
-  const smileyY = useTransform(progress, [0, 1], [0, depth(-520)]);
-  const farY = useTransform(progress, [0, 1], [0, depth(120)]);
-  const midY = useTransform(progress, [0, 1], [0, depth(-180)]);
+  const contentY = useTransform(progress, [0, 1], [0, 330]);
+  const contentScale = useTransform(progress, [0, 1], [1, 0.9]);
+  const contentOpacity = useTransform(progress, [0, 0.8], [1, 0.1]);
+  const stickerY = useTransform(progress, [0, 1], [0, -480]);
+  const stickerRotate = useTransform(progress, [0, 1], [0, 21]);
+  const smileyY = useTransform(progress, [0, 1], [0, -780]);
+  const farY = useTransform(progress, [0, 1], [0, 180]);
+  const midY = useTransform(progress, [0, 1], [0, -270]);
 
   return (
     <section
@@ -64,7 +63,7 @@ export default function Hero({ about }: { about: About | null }) {
 
       <motion.div
         className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-32 pb-12 sm:px-8 lg:pt-36"
-        style={{ y: contentY, opacity: contentOpacity }}
+        style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
       >
         <motion.p
           className="mb-8 inline-flex w-max items-center gap-2.5 rounded-full bg-paper/10 px-4 py-2 text-sm font-medium ring-1 ring-paper/30 backdrop-blur"

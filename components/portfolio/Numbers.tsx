@@ -77,7 +77,7 @@ export default function Numbers({ projectCount, skillCount, certificationCount }
           {stats.map((stat, i) => (
             <Parallax
               key={stat.labelKey}
-              distance={[20, -30, 45, -15][i % 4]}
+              distance={[32, -48, 72, -24][i % 4]}
               className="border-t-2 border-indigo-ink pt-5"
             >
               <dd className="site-display text-[clamp(4rem,10vw,8.5rem)]">

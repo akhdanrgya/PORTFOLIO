@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motio
 import type { Project } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
 import Parallax from '@/components/site/Parallax';
+import ParallaxImage from '@/components/site/ParallaxImage';
 
 type ProjectListProps = {
   projects: Project[];
@@ -53,7 +54,7 @@ export default function Projects({
       <div
         className={`mb-12 flex-wrap items-end justify-between gap-6 sm:mb-16 ${headingless ? 'hidden lg:flex lg:justify-end' : 'flex'}`}
       >
-        <Parallax axis="x" distance={-60} className={headingless ? 'hidden' : undefined}>
+        <Parallax axis="x" distance={-64} className={headingless ? 'hidden' : undefined}>
           <h2 hidden={headingless} className="site-display text-[clamp(3rem,8vw,7rem)]">
             {title ?? t('v3.work.title')}
           </h2>
@@ -126,15 +127,12 @@ function ProjectRow({ project, onHover }: { project: Project; onHover: (p: Proje
       className="group relative grid grid-cols-1 gap-4 border-b-2 border-indigo-ink py-7 transition-colors duration-300 hover:bg-sunflower focus-visible:bg-sunflower sm:py-9 lg:grid-cols-12 lg:items-center lg:gap-6 lg:px-4"
     >
       {project.thumbnail_url && (
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border-2 border-indigo-ink lg:hidden">
-          <Image
-            src={project.thumbnail_url}
-            alt=""
-            fill
-            sizes="(max-width: 1024px) 100vw, 0px"
-            className="object-cover object-top"
-          />
-        </div>
+        <ParallaxImage
+          src={project.thumbnail_url}
+          alt=""
+          sizes="(max-width: 1024px) 100vw, 0px"
+          className="aspect-[16/9] rounded-2xl border-2 border-indigo-ink lg:hidden"
+        />
       )}
 
       <h3 className="site-display text-[clamp(2rem,4.6vw,4rem)] transition-transform duration-300 group-hover:translate-x-2 lg:col-span-6">
