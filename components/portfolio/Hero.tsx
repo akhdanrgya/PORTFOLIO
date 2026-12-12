@@ -88,8 +88,12 @@ export default function Hero({ about }: { about: About | null }) {
             >
               <motion.span
                 className="block"
-                initial={{ y: '105%' }}
-                animate={play === 'shown' ? { y: 0 } : undefined}
+                initial={{ y: '105%', opacity: 0, filter: 'blur(12px)' }}
+                animate={
+                  play === 'shown'
+                    ? { y: 0, opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }
+                    : undefined
+                }
                 transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: EASE }}
               >
                 {line}

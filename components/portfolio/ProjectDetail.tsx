@@ -3,6 +3,7 @@ import ParallaxImage from '@/components/site/ParallaxImage';
 import Link from 'next/link';
 import type { Project } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
+import Reveal from '@/components/site/Reveal';
 
 export default function ProjectDetail({ project }: { project: Project | null }) {
   const { t } = useLanguage();
@@ -90,7 +91,10 @@ export default function ProjectDetail({ project }: { project: Project | null }) 
         className={`mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32 ${project.thumbnail_url ? 'pt-40 sm:pt-56' : 'pt-24'}`}
       >
         {project.tech_stack && project.tech_stack.length > 0 && (
-          <section className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12">
+          <Reveal
+            as="section"
+            className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12"
+          >
             <h2 className="site-display text-4xl lg:col-span-4">{t('projects.techStack')}</h2>
             <ul className="flex flex-wrap gap-2 lg:col-span-8">
               {project.tech_stack.map((tech) => (
@@ -102,29 +106,35 @@ export default function ProjectDetail({ project }: { project: Project | null }) 
                 </li>
               ))}
             </ul>
-          </section>
+          </Reveal>
         )}
 
         {project.challenge && (
-          <section className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12">
+          <Reveal
+            as="section"
+            className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12"
+          >
             <h2 className="site-display text-4xl lg:col-span-4">{t('v3.project.challenge')}</h2>
             <p className="text-lg leading-relaxed whitespace-pre-line text-ink-soft lg:col-span-8">
               {project.challenge}
             </p>
-          </section>
+          </Reveal>
         )}
 
         {project.solution && (
-          <section className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12">
+          <Reveal
+            as="section"
+            className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12"
+          >
             <h2 className="site-display text-4xl lg:col-span-4">{t('v3.project.solution')}</h2>
             <p className="text-lg leading-relaxed whitespace-pre-line text-ink-soft lg:col-span-8">
               {project.solution}
             </p>
-          </section>
+          </Reveal>
         )}
 
         {hasFeatures && (
-          <section className="border-t-2 border-indigo-ink pt-10">
+          <Reveal as="section" className="border-t-2 border-indigo-ink pt-10">
             <h2 className="site-display mb-8 text-4xl">{t('v3.project.features')}</h2>
             <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {project.key_features!.map((feature, i) => (
@@ -139,7 +149,7 @@ export default function ProjectDetail({ project }: { project: Project | null }) 
                 </li>
               ))}
             </ul>
-          </section>
+          </Reveal>
         )}
 
         <div className="mt-16 flex flex-wrap gap-3">

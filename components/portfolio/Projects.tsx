@@ -7,6 +7,7 @@ import type { Project } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
 import Parallax from '@/components/site/Parallax';
 import ParallaxImage from '@/components/site/ParallaxImage';
+import Reveal from '@/components/site/Reveal';
 
 type ProjectListProps = {
   projects: Project[];
@@ -75,8 +76,10 @@ export default function Projects({
           onMouseMove={handleMove}
           onMouseLeave={() => setHovered(null)}
         >
-          {rows.map((project) => (
-            <ProjectRow key={project.id} project={project} onHover={setHovered} />
+          {rows.map((project, i) => (
+            <Reveal key={project.id} delay={Math.min(i, 5) * 0.08}>
+              <ProjectRow project={project} onHover={setHovered} />
+            </Reveal>
           ))}
 
           {/* Cursor-following preview, desktop pointer devices only */}

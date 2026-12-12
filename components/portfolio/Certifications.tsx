@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Certification } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
 import Parallax from '@/components/site/Parallax';
+import Reveal from '@/components/site/Reveal';
 
 export default function Certifications({ certifications }: { certifications: Certification[] }) {
   const { locale, t } = useLanguage();
@@ -57,7 +58,7 @@ export default function Certifications({ certifications }: { certifications: Cer
           ][i % 3];
 
           return (
-            <li key={cert.id}>
+            <Reveal as="li" key={cert.id} delay={(i % 3) * 0.1}>
               <Parallax distance={[40, -40, 80][i % 3]} className="h-full">
                 {cert.cert_url ? (
                   <a
@@ -75,7 +76,7 @@ export default function Certifications({ certifications }: { certifications: Cer
                   </div>
                 )}
               </Parallax>
-            </li>
+            </Reveal>
           );
         })}
       </ul>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { About } from '@/lib/supabase';
 import PageHeader from '@/components/site/PageHeader';
+import Reveal from '@/components/site/Reveal';
 
 const DEFAULT_BIO = `As a developer, I don't just write code; I construct digital environments. My methodology is deeply rooted in structural integrity—ensuring every component, from the backend database schema to the client-side rendering pipeline, serves a distinct, optimized purpose without unnecessary bloat.
 
@@ -45,7 +46,11 @@ export default function AboutClient({ about }: { about: About | null }) {
 
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          <article className="flex flex-col rounded-[2rem] border-2 border-indigo-ink p-8">
+          <Reveal
+            as="article"
+            delay={0.0}
+            className="flex flex-col rounded-[2rem] border-2 border-indigo-ink p-8"
+          >
             <h3 className="text-sm font-semibold text-ink-soft">{t('about.currentRole')}</h3>
             <p className="site-display mt-4 text-5xl">Fullstack Developer</p>
             <ul className="mt-auto flex flex-wrap gap-2 pt-8">
@@ -58,25 +63,33 @@ export default function AboutClient({ about }: { about: About | null }) {
                 </li>
               ))}
             </ul>
-          </article>
+          </Reveal>
 
-          <article className="flex flex-col rounded-[2rem] border-2 border-indigo-ink bg-bubblegum p-8 md:-rotate-1">
+          <Reveal
+            as="article"
+            delay={0.12}
+            className="flex flex-col rounded-[2rem] border-2 border-indigo-ink bg-bubblegum p-8 md:-rotate-1"
+          >
             <h3 className="text-sm font-semibold">{t('about.education')}</h3>
             <p className="site-display mt-4 text-5xl">Telkom University</p>
             <p className="mt-auto pt-8 leading-relaxed">
               Solidified my foundation in computer science, algorithmic thinking, and rigorous
               software engineering principles.
             </p>
-          </article>
+          </Reveal>
 
-          <article className="flex flex-col rounded-[2rem] border-2 border-indigo-ink bg-sunflower p-8 md:rotate-1">
+          <Reveal
+            as="article"
+            delay={0.24}
+            className="flex flex-col rounded-[2rem] border-2 border-indigo-ink bg-sunflower p-8 md:rotate-1"
+          >
             <h3 className="text-sm font-semibold">{t('about.leadership')}</h3>
             <p className="site-display mt-4 text-5xl">Founder @ GokilTech</p>
             <p className="mt-auto pt-8 leading-relaxed">
               Spearheading technical innovation and architecting scalable solutions from the ground
               up to solve complex market challenges.
             </p>
-          </article>
+          </Reveal>
         </div>
 
         <div className="mt-14 flex flex-wrap gap-3">

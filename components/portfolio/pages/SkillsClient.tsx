@@ -5,6 +5,7 @@ import type { Skill } from '@/lib/supabase';
 import type { TranslationKey } from '@/lib/translations';
 import PageHeader from '@/components/site/PageHeader';
 import { defaultSkills } from '@/components/portfolio/Skills';
+import Reveal from '@/components/site/Reveal';
 
 type Group = { labelKey: TranslationKey; categories: string[]; accent: string };
 
@@ -53,9 +54,10 @@ export default function SkillsClient({ skills }: { skills: Skill[] }) {
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
         <div className="border-t-2 border-indigo-ink">
-          {rows.map((row) => (
-            <div
+          {rows.map((row, i) => (
+            <Reveal
               key={row.label}
+              delay={Math.min(i, 4) * 0.06}
               className="grid grid-cols-1 gap-6 border-b-2 border-indigo-ink py-10 lg:grid-cols-12 lg:gap-8"
             >
               <h2 className="site-display text-4xl sm:text-5xl lg:col-span-4">
@@ -83,7 +85,7 @@ export default function SkillsClient({ skills }: { skills: Skill[] }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>

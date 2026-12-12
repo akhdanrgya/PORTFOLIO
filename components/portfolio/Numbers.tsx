@@ -4,6 +4,7 @@ import { useInView, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { TranslationKey } from '@/lib/translations';
 import Parallax from '@/components/site/Parallax';
+import Reveal from '@/components/site/Reveal';
 
 type Stat = { value: number; suffix?: string; labelKey: TranslationKey };
 
@@ -71,22 +72,24 @@ export default function Numbers({ projectCount, skillCount, certificationCount }
           </h2>
           <span className="site-hand -rotate-3 text-3xl text-cobalt">{t('v3.numbers.note')}</span>
         </div>
-        <dl
-          className={`grid grid-cols-2 gap-x-6 gap-y-12 ${stats.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
-        >
-          {stats.map((stat, i) => (
-            <Parallax
-              key={stat.labelKey}
-              distance={[32, -48, 72, -24][i % 4]}
-              className="border-t-2 border-indigo-ink pt-5"
-            >
-              <dd className="site-display text-[clamp(4rem,10vw,8.5rem)]">
-                <CountUp to={stat.value} suffix={stat.suffix} />
-              </dd>
-              <dt className="mt-2 text-lg font-medium">{t(stat.labelKey)}</dt>
-            </Parallax>
-          ))}
-        </dl>
+        <Reveal>
+          <dl
+            className={`grid grid-cols-2 gap-x-6 gap-y-12 ${stats.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+          >
+            {stats.map((stat, i) => (
+              <Parallax
+                key={stat.labelKey}
+                distance={[32, -48, 72, -24][i % 4]}
+                className="border-t-2 border-indigo-ink pt-5"
+              >
+                <dd className="site-display text-[clamp(4rem,10vw,8.5rem)]">
+                  <CountUp to={stat.value} suffix={stat.suffix} />
+                </dd>
+                <dt className="mt-2 text-lg font-medium">{t(stat.labelKey)}</dt>
+              </Parallax>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );

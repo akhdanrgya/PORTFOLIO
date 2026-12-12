@@ -5,6 +5,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import type { TranslationKey } from '@/lib/translations';
 import Marquee from '@/components/site/Marquee';
 import Parallax from '@/components/site/Parallax';
+import Reveal from '@/components/site/Reveal';
 
 export const defaultSkills: Skill[] = [
   'Java|Language',
@@ -100,10 +101,12 @@ export default function Skills({ skills }: { skills: Skill[] }) {
       </Parallax>
 
       <div className="grid grid-cols-1 border-t-2 border-indigo-ink md:grid-cols-3">
-        {services.map((service) => {
+        {services.map((service, i) => {
           const chips = list.filter((s) => s.category && service.categories.includes(s.category));
           return (
-            <article
+            <Reveal
+              as="article"
+              delay={i * 0.12}
               key={service.titleKey}
               className="flex flex-col gap-5 border-b-2 border-indigo-ink py-10 md:border-b-0 md:border-l-2 md:px-8 md:first:border-l-0 md:first:pl-0"
             >
@@ -127,7 +130,7 @@ export default function Skills({ skills }: { skills: Skill[] }) {
                   ))}
                 </ul>
               )}
-            </article>
+            </Reveal>
           );
         })}
       </div>

@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { CurlyArrow } from '@/components/site/Scribble';
+import Reveal from '@/components/site/Reveal';
 
 const EMAIL = 'akhdan.anargya@gmail.com';
 
@@ -52,57 +53,59 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
         </p>
 
         <div className="mt-16 grid grid-cols-1 gap-14 lg:grid-cols-12">
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 lg:col-span-7">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field id="name" label={t('contact.formName')}>
+          <Reveal className="lg:col-span-7">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Field id="name" label={t('contact.formName')}>
+                  <input
+                    id="name"
+                    required
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={(e) => update('name')(e.target.value)}
+                    className={inputClass}
+                  />
+                </Field>
+                <Field id="email" label={t('contact.formEmail')}>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={(e) => update('email')(e.target.value)}
+                    className={inputClass}
+                  />
+                </Field>
+              </div>
+              <Field id="subject" label={t('contact.formSubject')}>
                 <input
-                  id="name"
-                  required
-                  autoComplete="name"
-                  value={form.name}
-                  onChange={(e) => update('name')(e.target.value)}
+                  id="subject"
+                  value={form.subject}
+                  onChange={(e) => update('subject')(e.target.value)}
                   className={inputClass}
                 />
               </Field>
-              <Field id="email" label={t('contact.formEmail')}>
-                <input
-                  id="email"
-                  type="email"
+              <Field id="message" label={t('contact.formMessage')}>
+                <textarea
+                  id="message"
                   required
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={(e) => update('email')(e.target.value)}
-                  className={inputClass}
+                  rows={5}
+                  value={form.message}
+                  onChange={(e) => update('message')(e.target.value)}
+                  className={`${inputClass} resize-y`}
                 />
               </Field>
-            </div>
-            <Field id="subject" label={t('contact.formSubject')}>
-              <input
-                id="subject"
-                value={form.subject}
-                onChange={(e) => update('subject')(e.target.value)}
-                className={inputClass}
-              />
-            </Field>
-            <Field id="message" label={t('contact.formMessage')}>
-              <textarea
-                id="message"
-                required
-                rows={5}
-                value={form.message}
-                onChange={(e) => update('message')(e.target.value)}
-                className={`${inputClass} resize-y`}
-              />
-            </Field>
-            <div className="mt-2 flex flex-wrap items-center gap-4">
-              <button type="submit" className="pill pill-solid-sun pill-lg">
-                {t('v3.contact.send')}
-              </button>
-              <p className="text-sm text-paper/70">{t('v3.contact.hint')}</p>
-            </div>
-          </form>
+              <div className="mt-2 flex flex-wrap items-center gap-4">
+                <button type="submit" className="pill pill-solid-sun pill-lg">
+                  {t('v3.contact.send')}
+                </button>
+                <p className="text-sm text-paper/70">{t('v3.contact.hint')}</p>
+              </div>
+            </form>
+          </Reveal>
 
-          <div className="relative lg:col-span-5">
+          <Reveal delay={0.15} className="relative lg:col-span-5">
             <h3 className="mb-4 text-lg font-semibold text-paper/70">{t('v3.contact.details')}</h3>
             <ul className="border-t-2 border-paper/30">
               {contactLinks.map((link) => (
@@ -128,7 +131,7 @@ export default function Contact({ asPage = false }: { asPage?: boolean }) {
               <span className="site-hand rotate-6 text-3xl">{t('v3.contact.note')}</span>
               <CurlyArrow className="h-16 w-20 rotate-90" animate={false} />
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

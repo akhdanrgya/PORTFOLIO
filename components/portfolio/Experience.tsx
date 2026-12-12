@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Experience } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
 import Parallax from '@/components/site/Parallax';
+import Reveal from '@/components/site/Reveal';
 
 export default function ExperienceSection({ experiences }: { experiences: Experience[] }) {
   const { locale, t } = useLanguage();
@@ -27,8 +28,10 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
       </Parallax>
 
       <ol className="border-t-2 border-indigo-ink">
-        {experiences.map((exp) => (
-          <li
+        {experiences.map((exp, i) => (
+          <Reveal
+            as="li"
+            delay={Math.min(i, 4) * 0.08}
             key={exp.id}
             className="group grid grid-cols-1 gap-4 border-b-2 border-indigo-ink py-8 sm:py-10 lg:grid-cols-12 lg:gap-8"
           >
@@ -64,7 +67,7 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
                 )}
               </div>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </section>
