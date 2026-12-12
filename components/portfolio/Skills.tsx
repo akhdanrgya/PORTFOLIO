@@ -1,109 +1,145 @@
-"use client";
-import AnimatedSection from "@/components/ui/AnimatedSection";
-import type { Skill } from "@/lib/supabase";
-import { useLanguage } from "@/lib/LanguageContext";
+'use client';
+import Link from 'next/link';
+import type { Skill } from '@/lib/supabase';
+import { useLanguage } from '@/lib/LanguageContext';
+import type { TranslationKey } from '@/lib/translations';
+import Marquee from '@/components/site/Marquee';
+import Parallax from '@/components/site/Parallax';
 
-const defaultSkills: Skill[] = [
-  // Languages
-  { id: "1", name: "Java", icon_url: null, category: "Language", order_index: 1, created_at: "" },
-  { id: "2", name: "JavaScript", icon_url: null, category: "Language", order_index: 2, created_at: "" },
-  { id: "3", name: "TypeScript", icon_url: null, category: "Language", order_index: 3, created_at: "" },
-  { id: "4", name: "Python", icon_url: null, category: "Language", order_index: 4, created_at: "" },
-  { id: "5", name: "C", icon_url: null, category: "Language", order_index: 5, created_at: "" },
-  { id: "6", name: "C++", icon_url: null, category: "Language", order_index: 6, created_at: "" },
-  { id: "7", name: "C#", icon_url: null, category: "Language", order_index: 7, created_at: "" },
-  { id: "8", name: "Golang", icon_url: null, category: "Language", order_index: 8, created_at: "" },
-  { id: "9", name: "PHP", icon_url: null, category: "Language", order_index: 9, created_at: "" },
-  // Frameworks
-  { id: "10", name: "React", icon_url: null, category: "Framework", order_index: 10, created_at: "" },
-  { id: "11", name: "React Native", icon_url: null, category: "Framework", order_index: 11, created_at: "" },
-  { id: "12", name: "Expo", icon_url: null, category: "Framework", order_index: 12, created_at: "" },
-  { id: "13", name: "Next.js", icon_url: null, category: "Framework", order_index: 13, created_at: "" },
-  { id: "14", name: "Vue.js", icon_url: null, category: "Framework", order_index: 14, created_at: "" },
-  { id: "15", name: "Laravel", icon_url: null, category: "Framework", order_index: 15, created_at: "" },
-  { id: "16", name: "Tailwind CSS", icon_url: null, category: "Framework", order_index: 16, created_at: "" },
-  // Backend
-  { id: "17", name: "Node.js", icon_url: null, category: "Backend", order_index: 17, created_at: "" },
-  { id: "18", name: "Express", icon_url: null, category: "Backend", order_index: 18, created_at: "" },
-  { id: "19", name: "Flask", icon_url: null, category: "Backend", order_index: 19, created_at: "" },
-  { id: "24", name: "Firebase", icon_url: null, category: "Backend", order_index: 24, created_at: "" },
-  { id: "25", name: "Supabase", icon_url: null, category: "Backend", order_index: 25, created_at: "" },
-  // Databases
-  { id: "21", name: "PostgreSQL", icon_url: null, category: "Database", order_index: 21, created_at: "" },
-  { id: "22", name: "MySQL", icon_url: null, category: "Database", order_index: 22, created_at: "" },
-  { id: "23", name: "MongoDB", icon_url: null, category: "Database", order_index: 23, created_at: "" },
+export const defaultSkills: Skill[] = [
+  'Java|Language',
+  'JavaScript|Language',
+  'TypeScript|Language',
+  'Python|Language',
+  'C|Language',
+  'C++|Language',
+  'C#|Language',
+  'Golang|Language',
+  'PHP|Language',
+  'React|Framework',
+  'React Native|Framework',
+  'Expo|Framework',
+  'Next.js|Framework',
+  'Vue.js|Framework',
+  'Laravel|Framework',
+  'Tailwind CSS|Framework',
+  'Node.js|Backend',
+  'Express|Backend',
+  'Flask|Backend',
+  'Firebase|Backend',
+  'Supabase|Backend',
+  'PostgreSQL|Database',
+  'MySQL|Database',
+  'MongoDB|Database',
+].map((entry, i) => {
+  const [name, category] = entry.split('|');
+  return { id: String(i + 1), name, icon_url: null, category, order_index: i + 1, created_at: '' };
+});
+
+type Service = {
+  titleKey: TranslationKey;
+  descKey: TranslationKey;
+  categories: string[];
+  accent: string;
+};
+
+const services: Service[] = [
+  {
+    titleKey: 'v3.services.frontend.title',
+    descKey: 'v3.services.frontend.desc',
+    categories: ['Framework', 'Frontend'],
+    accent: 'bg-bubblegum',
+  },
+  {
+    titleKey: 'v3.services.backend.title',
+    descKey: 'v3.services.backend.desc',
+    categories: ['Backend', 'Database'],
+    accent: 'bg-sunflower',
+  },
+  {
+    titleKey: 'v3.services.product.title',
+    descKey: 'v3.services.product.desc',
+    categories: ['Language', 'Tools', 'Design'],
+    accent: 'bg-cobalt',
+  },
 ];
 
-const categoryIcons: Record<string, string> = {
-  Language: "{ }",
-  Framework: "◇",
-  Backend: "⬡",
-  Database: "◉",
-  Tools: "⚙",
-  Design: "◆",
-};
+export function SkillsMarquee({ skills }: { skills: Skill[] }) {
+  const { t } = useLanguage();
+  const list = skills.length > 0 ? skills : defaultSkills;
+
+  return (
+    <Parallax axis="x" distance={-140} rotate={1.5}>
+      <div className="-mx-48 -rotate-1 border-y-2 border-indigo-ink bg-bubblegum py-4 text-indigo-ink sm:py-5">
+        <Marquee
+          speedSeconds={Math.max(24, list.length * 2)}
+          items={[
+            <span key="lead" className="site-hand text-3xl sm:text-4xl">
+              {t('v3.marquee.building')}
+            </span>,
+            ...list.map((s) => (
+              <span key={s.id} className="site-display text-3xl sm:text-5xl">
+                {s.name}
+              </span>
+            )),
+          ]}
+        />
+      </div>
+    </Parallax>
+  );
+}
 
 export default function Skills({ skills }: { skills: Skill[] }) {
   const { t } = useLanguage();
-  const displaySkills = skills.length > 0 ? skills : defaultSkills;
-  const categories = [...new Set(displaySkills.map((s) => s.category).filter(Boolean))] as string[];
-
-  // Group categories for layout: full-width for first two, then 2-col grid
-  const fullWidthCats = categories.slice(0, 2);
-  const gridCats = categories.slice(2);
+  const list = skills.length > 0 ? skills : defaultSkills;
 
   return (
-    <section id="skills" className="max-w-7xl mx-auto px-4 sm:px-8 py-32">
-      {/* Section header */}
-      <AnimatedSection className="text-center mb-16">
-        <h2 className="section-label mb-4">Tech Stack</h2>
-        <p className="text-headline-md text-on-surface">
-          Skills & <span className="text-emerald-accent">Technologies</span>
-        </p>
-      </AnimatedSection>
+    <section id="services" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <Parallax axis="x" distance={-70}>
+        <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.services.title')}</h2>
+      </Parallax>
 
-      <div className="max-w-5xl mx-auto flex flex-col gap-8">
-        {/* Full-width category cards */}
-        {fullWidthCats.map((cat) => (
-          <AnimatedSection key={cat}>
-            <div className="bento-card backdrop-blur-md bg-charcoal-surface/80 border-white/5 p-8">
-              <h3 className="font-mono-label text-on-surface-variant uppercase mb-6 flex items-center gap-2">
-                <span className="text-sm text-emerald-accent">{categoryIcons[cat] || "◈"}</span>
-                {cat}
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {displaySkills
-                  .filter((s) => s.category === cat)
-                  .map((skill) => (
-                    <span key={skill.id} className="skill-tag">{skill.name}</span>
+      <div className="grid grid-cols-1 border-t-2 border-indigo-ink md:grid-cols-3">
+        {services.map((service) => {
+          const chips = list.filter((s) => s.category && service.categories.includes(s.category));
+          return (
+            <article
+              key={service.titleKey}
+              className="flex flex-col gap-5 border-b-2 border-indigo-ink py-10 md:border-b-0 md:border-l-2 md:px-8 md:first:border-l-0 md:first:pl-0"
+            >
+              <span
+                className={`h-14 w-14 rounded-full border-2 border-indigo-ink ${service.accent}`}
+                aria-hidden="true"
+              />
+              <h3 className="site-display text-4xl sm:text-5xl">{t(service.titleKey)}</h3>
+              <p className="max-w-[36ch] text-lg leading-relaxed text-ink-soft">
+                {t(service.descKey)}
+              </p>
+              {chips.length > 0 && (
+                <ul className="mt-auto flex flex-wrap gap-2 pt-4" aria-label={t(service.titleKey)}>
+                  {chips.map((s) => (
+                    <li
+                      key={s.id}
+                      className="rounded-full border-2 border-indigo-ink px-3 py-1 text-sm font-medium"
+                    >
+                      {s.name}
+                    </li>
                   ))}
-              </div>
-            </div>
-          </AnimatedSection>
-        ))}
+                </ul>
+              )}
+            </article>
+          );
+        })}
+      </div>
 
-        {/* 2-column grid for remaining categories */}
-        {gridCats.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {gridCats.map((cat) => (
-              <AnimatedSection key={cat}>
-                <div className="bento-card backdrop-blur-md bg-charcoal-surface/80 border-white/5 p-8 h-full">
-                  <h3 className="font-mono-label text-on-surface-variant uppercase mb-6 flex items-center gap-2">
-                    <span className="text-sm text-emerald-accent">{categoryIcons[cat] || "◈"}</span>
-                    {cat}
-                  </h3>
-                  <div className="flex flex-wrap gap-3">
-                    {displaySkills
-                      .filter((s) => s.category === cat)
-                      .map((skill) => (
-                        <span key={skill.id} className="skill-tag">{skill.name}</span>
-                      ))}
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        )}
+      <div className="mt-10 flex justify-end">
+        <Link
+          href="/skills"
+          className="text-lg font-semibold underline decoration-2 underline-offset-4 hover:text-cobalt"
+        >
+          {t('skills.title1')}
+          {t('skills.title2')}
+        </Link>
       </div>
     </section>
   );

@@ -1,54 +1,76 @@
-"use client";
-import Link from "next/link";
-import { useLanguage } from "@/lib/LanguageContext";
+'use client';
+import Link from 'next/link';
+import { useLanguage } from '@/lib/LanguageContext';
+import type { TranslationKey } from '@/lib/translations';
+import { contactLinks } from './Contact';
+import ParallaxWordmark from '@/components/site/ParallaxWordmark';
 
-const socialLinks = [
-  { label: "GitHub", href: "https://github.com/akhdanrgya", icon: "{ }" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/akhdan-anargya-arisadi-b67100270/", icon: "🔗" },
-  { label: "Twitter", href: "#", icon: "𝕏" },
-  { label: "Email", href: "mailto:akhdan.anargya@gmail.com", icon: "✉" },
+const footerNav: { href: string; labelKey: TranslationKey }[] = [
+  { href: '/', labelKey: 'nav.home' },
+  { href: '/about', labelKey: 'nav.about' },
+  { href: '/skills', labelKey: 'nav.skills' },
+  { href: '/projects', labelKey: 'nav.projects' },
+  { href: '/contact', labelKey: 'nav.contact' },
 ];
 
 export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="w-full py-12 bg-charcoal-deep border-t border-border-default">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          {/* Brand */}
-          <div className="text-center md:text-left">
-            <Link href="/" className="text-headline-sm text-on-surface font-bold inline-block mb-2">
-              Akhdan.
-            </Link>
-            <p className="font-mono-code text-on-surface-variant max-w-sm">
-              {t("footer.bio")}
-            </p>
-          </div>
+    <footer className="overflow-hidden bg-indigo-ink text-paper">
+      <div className="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <p className="max-w-[40ch] text-lg leading-relaxed text-paper/75 md:col-span-5">
+            {t('footer.bio')}
+          </p>
 
-          {/* Social links */}
-          <div className="flex flex-wrap justify-center gap-6">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target={social.href.startsWith("mailto") || social.href === "#" ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                className="text-on-surface-variant hover:text-emerald-accent transition-colors flex items-center gap-2 font-mono-label uppercase tracking-wider"
-              >
-                <span className="text-lg">{social.icon}</span> {social.label}
-              </a>
-            ))}
+          <nav aria-label="Footer" className="md:col-span-3">
+            <h2 className="mb-4 text-sm text-paper/50">{t('footer.navigation')}</h2>
+            <ul className="flex flex-col gap-2">
+              {footerNav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-lg font-medium hover:text-sunflower">
+                    {t(item.labelKey)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-4">
+            <h2 className="mb-4 text-sm text-paper/50">{t('footer.getInTouch')}</h2>
+            <ul className="flex flex-col gap-2">
+              {contactLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith('mailto') ? undefined : '_blank'}
+                    rel="noopener noreferrer"
+                    className="text-lg font-medium hover:text-sunflower"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="text-center mt-12 pt-8 border-t border-border-default">
-          <p className="font-mono-code text-on-surface-variant">
-            © {new Date().getFullYear()} Akhdan Anargya Arisadi. {t("footer.rights")}
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-paper/20 py-6 text-sm text-paper/60">
+          <p>
+            © {new Date().getFullYear()} Akhdan Anargya Arisadi. {t('footer.rights')}
           </p>
+          <p>
+            {t('footer.builtWithPrefix')} <span className="text-bubblegum">♥</span>{' '}
+            {t('footer.builtWith')}
+          </p>
+          <a href="#top" className="font-semibold text-paper hover:text-sunflower">
+            {t('v3.footer.top')} ↑
+          </a>
         </div>
       </div>
+
+      <ParallaxWordmark />
     </footer>
   );
 }

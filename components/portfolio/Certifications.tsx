@@ -1,68 +1,82 @@
-"use client";
-import Image from "next/image";
-import AnimatedSection from "@/components/ui/AnimatedSection";
-import type { Certification } from "@/lib/supabase";
-import { useLanguage } from "@/lib/LanguageContext";
+'use client';
+import Image from 'next/image';
+import type { Certification } from '@/lib/supabase';
+import { useLanguage } from '@/lib/LanguageContext';
+import Parallax from '@/components/site/Parallax';
 
 export default function Certifications({ certifications }: { certifications: Certification[] }) {
   const { locale, t } = useLanguage();
 
-  function formatDate(dateStr: string | null) {
-    if (!dateStr) return null;
-    const d = new Date(dateStr);
-    return d.toLocaleDateString(locale === "id" ? "id-ID" : "en-US", { month: "long", year: "numeric" });
-  }
-
   if (certifications.length === 0) return null;
 
+  const formatDate = (dateStr: string | null) =>
+    dateStr
+      ? new Date(dateStr).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
+          month: 'short',
+          year: 'numeric',
+        })
+      : null;
+
   return (
-    <section id="certifications" className="max-w-7xl mx-auto px-4 sm:px-8 py-32">
-      <AnimatedSection className="text-center mb-16">
-        <h2 className="section-label mb-4">{t("certifications.subtitle")}</h2>
-        <p className="text-headline-md text-on-surface">
-          {t("certifications.title1")}<span className="text-emerald-accent">{t("certifications.title2")}</span>
-        </p>
-      </AnimatedSection>
+    <section id="certifications" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <Parallax axis="x" distance={-70}>
+        <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.certs.title')}</h2>
+      </Parallax>
 
-      <AnimatedSection stagger>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {certifications.map((cert) => (
-            <a
-              key={cert.id}
-              href={cert.cert_url ?? undefined}
-              target={cert.cert_url ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className={`bento-card p-6 lg:p-8 flex gap-5 items-start ${cert.cert_url ? "cursor-pointer" : "cursor-default"}`}
-            >
-              {/* Image/badge */}
-              <div className="shrink-0">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {certifications.map((cert, i) => {
+          const date = formatDate(cert.issue_date);
+          const body = (
+            <>
+              <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-indigo-ink bg-paper">
                 {cert.image_url ? (
-                  <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-border-default">
-                    <Image src={cert.image_url} alt={cert.title} fill className="object-contain p-1" />
-                  </div>
+                  <Image
+                    src={cert.image_url}
+                    alt=""
+                    fill
+                    sizes="64px"
+                    className="object-contain p-1.5"
+                  />
                 ) : (
-                  <div className="w-14 h-14 rounded-xl bg-emerald-accent/10 border border-emerald-accent/20 flex items-center justify-center text-2xl text-emerald-accent">
-                    ◉
-                  </div>
-                )}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <h3 className="text-on-surface font-semibold text-sm leading-tight truncate">{cert.title}</h3>
-                <p className="text-emerald-accent text-xs font-medium mt-0.5">{cert.issuer}</p>
-                {cert.issue_date && (
-                  <p className="text-muted-gray text-xs mt-1">{formatDate(cert.issue_date)}</p>
-                )}
-                {cert.cert_url && (
-                  <span className="text-xs text-emerald-accent mt-2 inline-block hover:text-emerald-hover transition-colors">
-                    {t("certifications.view")}
+                  <span className="site-display text-xl" aria-hidden="true">
+                    {cert.issuer.slice(0, 2).toUpperCase()}
                   </span>
                 )}
               </div>
-            </a>
-          ))}
-        </div>
-      </AnimatedSection>
+              <div className="min-w-0">
+                <p className="site-display text-2xl">{cert.issuer}</p>
+                <h3 className="mt-1 leading-snug font-medium">{cert.title}</h3>
+                {date && <p className="mt-2 text-sm text-ink-soft">{date}</p>}
+              </div>
+            </>
+          );
+          const tint = [
+            'hover:bg-bubblegum',
+            'hover:bg-sunflower',
+            'hover:bg-cobalt hover:text-paper',
+          ][i % 3];
+
+          return (
+            <li key={cert.id}>
+              {cert.cert_url ? (
+                <a
+                  href={cert.cert_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex h-full items-start gap-4 rounded-3xl border-2 border-indigo-ink p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#1a1530] ${tint}`}
+                >
+                  {body}
+                  <span className="sr-only">{t('certifications.view')}</span>
+                </a>
+              ) : (
+                <div className="flex h-full items-start gap-4 rounded-3xl border-2 border-indigo-ink p-6">
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
