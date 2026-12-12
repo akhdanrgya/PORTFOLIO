@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Caveat } from 'next/font/google';
 import './globals.css';
 import ToastContainer from '@/components/ui/Toast';
@@ -30,11 +30,19 @@ export const metadata: Metadata = {
     'Telkom University',
   ],
   authors: [{ name: 'Akhdan Anargya Arisadi' }],
+  // Ask the Dark Reader extension not to recolour the site.
+  other: { 'darkreader-lock': '' },
   openGraph: {
     title: 'Akhdan Anargya Arisadi — Software Engineer',
     description: 'Portfolio of Akhdan — Software Engineer & Founder of GokilTech',
     type: 'website',
   },
+};
+
+// One light theme only: opt out of browser/OS auto dark mode.
+export const viewport: Viewport = {
+  colorScheme: 'only light',
+  themeColor: '#2b3bff',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -44,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`relative scroll-smooth ${bricolage.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#0F1115] text-[#e2e2e8] antialiased" suppressHydrationWarning>
+      <body className="bg-paper text-indigo-ink antialiased" suppressHydrationWarning>
         <LanguageProvider>
           {children}
           <ToastContainer />

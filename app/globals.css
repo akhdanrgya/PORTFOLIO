@@ -89,22 +89,24 @@
 }
 
 html {
+  /* Single light theme: stop browsers (Chrome auto-dark, etc.) from inverting colours. */
+  color-scheme: only light;
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: #10B981 #0F1115;
+  scrollbar-color: #2b3bff #fbfaf7;
 }
 
-html::-webkit-scrollbar { width: 5px; }
-html::-webkit-scrollbar-track { background: #0F1115; }
+html::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-track { background: #fbfaf7; }
 html::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #10B981, #4edea3);
+  background: #2b3bff;
   border-radius: 3px;
 }
 
 body {
-  background-color: #0F1115;
-  color: #e2e2e8;
-  font-family: "Inter", system-ui, sans-serif;
+  background-color: #fbfaf7;
+  color: #1a1530;
+  font-family: "Inter", system-ui, sans-serif; /* admin panel font; public pages use .site */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
