@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { TranslationKey } from '@/lib/translations';
 import { contactLinks } from './Contact';
+import ParallaxWordmark from '@/components/site/ParallaxWordmark';
 
 const footerNav: { href: string; labelKey: TranslationKey }[] = [
   { href: '/', labelKey: 'nav.home' },
@@ -69,12 +70,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p
-        className="site-display -mb-[0.1em] text-center text-[27vw] leading-[0.8] text-cobalt select-none"
-        aria-hidden="true"
-      >
-        akhdan<span className="text-sunflower">.</span>
-      </p>
+      <ParallaxWordmark />
     </footer>
   );
 }

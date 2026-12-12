@@ -1,5 +1,5 @@
 'use client';
-import Image from 'next/image';
+import ParallaxImage from '@/components/site/ParallaxImage';
 import Link from 'next/link';
 import type { Project } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -75,16 +75,13 @@ export default function ProjectDetail({ project }: { project: Project | null }) 
 
         {project.thumbnail_url && (
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="relative -mb-24 aspect-video overflow-hidden rounded-[2rem] border-4 border-indigo-ink bg-paper shadow-[12px_12px_0_0_#1a1530] sm:-mb-40">
-              <Image
-                src={project.thumbnail_url}
-                alt={project.title}
-                fill
-                sizes="(max-width: 1280px) 100vw, 1216px"
-                className="object-cover object-top"
-                priority
-              />
-            </div>
+            <ParallaxImage
+              src={project.thumbnail_url}
+              alt={project.title}
+              sizes="(max-width: 1280px) 100vw, 1216px"
+              priority
+              className="-mb-24 aspect-video rounded-[2rem] border-4 border-indigo-ink bg-paper shadow-[12px_12px_0_0_#1a1530] sm:-mb-40"
+            />
           </div>
         )}
       </header>

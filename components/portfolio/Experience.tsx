@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import type { Experience } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
+import Parallax from '@/components/site/Parallax';
 
 export default function ExperienceSection({ experiences }: { experiences: Experience[] }) {
   const { locale, t } = useLanguage();
@@ -18,10 +19,12 @@ export default function ExperienceSection({ experiences }: { experiences: Experi
 
   return (
     <section id="experience" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">
-        {t('experience.title1')}
-        {t('experience.title2')}
-      </h2>
+      <Parallax axis="x" distance={70}>
+        <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">
+          {t('experience.title1')}
+          {t('experience.title2')}
+        </h2>
+      </Parallax>
 
       <ol className="border-t-2 border-indigo-ink">
         {experiences.map((exp) => (

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import type { Project } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
+import Parallax from '@/components/site/Parallax';
 
 type ProjectListProps = {
   projects: Project[];
@@ -52,9 +53,11 @@ export default function Projects({
       <div
         className={`mb-12 flex-wrap items-end justify-between gap-6 sm:mb-16 ${headingless ? 'hidden lg:flex lg:justify-end' : 'flex'}`}
       >
-        <h2 hidden={headingless} className="site-display text-[clamp(3rem,8vw,7rem)]">
-          {title ?? t('v3.work.title')}
-        </h2>
+        <Parallax axis="x" distance={-60} className={headingless ? 'hidden' : undefined}>
+          <h2 hidden={headingless} className="site-display text-[clamp(3rem,8vw,7rem)]">
+            {title ?? t('v3.work.title')}
+          </h2>
+        </Parallax>
         <span className="site-hand hidden -rotate-3 text-3xl text-cobalt lg:block">
           {t('v3.work.note')} ↓
         </span>

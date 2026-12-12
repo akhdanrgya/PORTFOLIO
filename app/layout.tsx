@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${bricolage.variable} ${caveat.variable}`}
+      className={`relative scroll-smooth ${bricolage.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-[#0F1115] text-[#e2e2e8] antialiased" suppressHydrationWarning>

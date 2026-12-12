@@ -4,6 +4,7 @@ import type { Skill } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { TranslationKey } from '@/lib/translations';
 import Marquee from '@/components/site/Marquee';
+import Parallax from '@/components/site/Parallax';
 
 export const defaultSkills: Skill[] = [
   'Java|Language',
@@ -68,21 +69,23 @@ export function SkillsMarquee({ skills }: { skills: Skill[] }) {
   const list = skills.length > 0 ? skills : defaultSkills;
 
   return (
-    <div className="-rotate-1 border-y-2 border-indigo-ink bg-bubblegum py-4 text-indigo-ink sm:py-5">
-      <Marquee
-        speedSeconds={Math.max(24, list.length * 2)}
-        items={[
-          <span key="lead" className="site-hand text-3xl sm:text-4xl">
-            {t('v3.marquee.building')}
-          </span>,
-          ...list.map((s) => (
-            <span key={s.id} className="site-display text-3xl sm:text-5xl">
-              {s.name}
-            </span>
-          )),
-        ]}
-      />
-    </div>
+    <Parallax axis="x" distance={-140} rotate={1.5}>
+      <div className="-mx-48 -rotate-1 border-y-2 border-indigo-ink bg-bubblegum py-4 text-indigo-ink sm:py-5">
+        <Marquee
+          speedSeconds={Math.max(24, list.length * 2)}
+          items={[
+            <span key="lead" className="site-hand text-3xl sm:text-4xl">
+              {t('v3.marquee.building')}
+            </span>,
+            ...list.map((s) => (
+              <span key={s.id} className="site-display text-3xl sm:text-5xl">
+                {s.name}
+              </span>
+            )),
+          ]}
+        />
+      </div>
+    </Parallax>
   );
 }
 
@@ -92,7 +95,9 @@ export default function Skills({ skills }: { skills: Skill[] }) {
 
   return (
     <section id="services" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.services.title')}</h2>
+      <Parallax axis="x" distance={-70}>
+        <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.services.title')}</h2>
+      </Parallax>
 
       <div className="grid grid-cols-1 border-t-2 border-indigo-ink md:grid-cols-3">
         {services.map((service) => {

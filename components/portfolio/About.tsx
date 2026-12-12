@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { About } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
+import Parallax from '@/components/site/Parallax';
 
 export default function AboutSection({ about }: { about: About | null }) {
   const { t } = useLanguage();
@@ -28,7 +29,7 @@ export default function AboutSection({ about }: { about: About | null }) {
   return (
     <section id="about" className="bg-indigo-ink text-paper">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+        <Parallax distance={30} className="lg:col-span-8">
           <h2 className="site-hand mb-6 -rotate-2 text-4xl text-sunflower">
             {t('about.subtitle')}
           </h2>
@@ -56,16 +57,18 @@ export default function AboutSection({ about }: { about: About | null }) {
               {t('v3.about.title')}
             </Link>
           </div>
-        </div>
+        </Parallax>
 
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 self-end lg:col-span-4 lg:grid-cols-1">
-          {facts.map((fact) => (
-            <div key={fact.label} className="border-t border-paper/25 pt-4">
-              <dt className="text-sm text-paper/60">{fact.label}</dt>
-              <dd className="site-display mt-1 text-2xl sm:text-3xl">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Parallax distance={-50} className="self-end lg:col-span-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-1">
+            {facts.map((fact) => (
+              <div key={fact.label} className="border-t border-paper/25 pt-4">
+                <dt className="text-sm text-paper/60">{fact.label}</dt>
+                <dd className="site-display mt-1 text-2xl sm:text-3xl">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Parallax>
       </div>
 
       {photos.length > 0 && (

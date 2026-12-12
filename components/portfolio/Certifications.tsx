@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import type { Certification } from '@/lib/supabase';
 import { useLanguage } from '@/lib/LanguageContext';
+import Parallax from '@/components/site/Parallax';
 
 export default function Certifications({ certifications }: { certifications: Certification[] }) {
   const { locale, t } = useLanguage();
@@ -18,7 +19,9 @@ export default function Certifications({ certifications }: { certifications: Cer
 
   return (
     <section id="certifications" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.certs.title')}</h2>
+      <Parallax axis="x" distance={-70}>
+        <h2 className="site-display mb-14 text-[clamp(3rem,8vw,7rem)]">{t('v3.certs.title')}</h2>
+      </Parallax>
 
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((cert, i) => {

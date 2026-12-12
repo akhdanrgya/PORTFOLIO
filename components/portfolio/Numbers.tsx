@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { TranslationKey } from '@/lib/translations';
+import Parallax from '@/components/site/Parallax';
 
 type Stat = { value: number; suffix?: string; labelKey: TranslationKey };
 
@@ -73,13 +74,17 @@ export default function Numbers({ projectCount, skillCount, certificationCount }
         <dl
           className={`grid grid-cols-2 gap-x-6 gap-y-12 ${stats.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
         >
-          {stats.map((stat) => (
-            <div key={stat.labelKey} className="border-t-2 border-indigo-ink pt-5">
+          {stats.map((stat, i) => (
+            <Parallax
+              key={stat.labelKey}
+              distance={[20, -30, 45, -15][i % 4]}
+              className="border-t-2 border-indigo-ink pt-5"
+            >
               <dd className="site-display text-[clamp(4rem,10vw,8.5rem)]">
                 <CountUp to={stat.value} suffix={stat.suffix} />
               </dd>
               <dt className="mt-2 text-lg font-medium">{t(stat.labelKey)}</dt>
-            </div>
+            </Parallax>
           ))}
         </dl>
       </div>
