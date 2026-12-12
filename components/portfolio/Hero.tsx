@@ -68,7 +68,7 @@ export default function Hero({ about }: { about: About | null }) {
       >
         <motion.p
           className="mb-8 inline-flex w-max items-center gap-2.5 rounded-full bg-paper/10 px-4 py-2 text-sm font-medium ring-1 ring-paper/30 backdrop-blur"
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={play === 'shown' ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.6, ease: EASE }}
         >
@@ -89,7 +89,7 @@ export default function Hero({ about }: { about: About | null }) {
             >
               <motion.span
                 className="block"
-                initial={reduceMotion ? false : { y: '105%' }}
+                initial={{ y: '105%' }}
                 animate={play === 'shown' ? { y: 0 } : undefined}
                 transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: EASE }}
               >
@@ -101,7 +101,7 @@ export default function Hero({ about }: { about: About | null }) {
 
         <motion.div
           className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
-          initial={reduceMotion ? false : { opacity: 0 }}
+          initial={{ opacity: 0 }}
           animate={play === 'shown' ? { opacity: 1 } : undefined}
           transition={{ duration: 0.8, delay: 0.55 }}
         >
@@ -122,7 +122,7 @@ export default function Hero({ about }: { about: About | null }) {
       {/* Draggable stickers — purely playful, hidden from assistive tech */}
       <motion.div
         className="pointer-events-none absolute top-[18%] right-[4%] hidden w-[min(26vw,340px)] lg:block"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.6, rotate: -20 }}
+        initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
         animate={play === 'shown' ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
         transition={{ type: 'spring', stiffness: 160, damping: 14, delay: 0.5 }}
         style={{ y: stickerY }}
@@ -171,7 +171,7 @@ export default function Hero({ about }: { about: About | null }) {
           dragElastic={0.5}
           whileDrag={{ scale: 1.15 }}
           className="h-full w-full cursor-grab text-sunflower active:cursor-grabbing"
-          initial={reduceMotion ? false : { scale: 0 }}
+          initial={{ scale: 0 }}
           animate={play === 'shown' ? { scale: 1, rotate: 12 } : undefined}
           transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.8 }}
           aria-hidden="true"

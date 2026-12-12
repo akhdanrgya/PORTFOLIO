@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useState, type ReactNode } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from '@/components/portfolio/Navbar';
 import Footer from '@/components/portfolio/Footer';
 import Preloader from './Preloader';
@@ -16,13 +17,17 @@ export default function SiteShell({ children, intro = false }: SiteShellProps) {
   const handleDone = useCallback(() => setReady(true), []);
 
   return (
-    <IntroContext.Provider value={ready}>
-      <div id="top" className="site flex min-h-screen flex-col">
-        {intro && <Preloader onDone={handleDone} />}
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </div>
-    </IntroContext.Provider>
+    // reducedMotion="user": with the OS "reduce motion" setting on, transform animations
+    // jump straight to their end state instead of playing (they still resolve, never stick).
+    <MotionConfig reducedMotion="user">
+      <IntroContext.Provider value={ready}>
+        <div id="top" className="site flex min-h-screen flex-col">
+          {intro && <Preloader onDone={handleDone} />}
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
+      </IntroContext.Provider>
+    </MotionConfig>
   );
 }
