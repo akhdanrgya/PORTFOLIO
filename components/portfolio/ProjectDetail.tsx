@@ -1,174 +1,159 @@
-"use client";
-import Image from "next/image";
-import Link from "next/link";
-import type { Project } from "@/lib/supabase";
-import { useLanguage } from "@/lib/LanguageContext";
+'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Project } from '@/lib/supabase';
+import { useLanguage } from '@/lib/LanguageContext';
 
 export default function ProjectDetail({ project }: { project: Project | null }) {
   const { t } = useLanguage();
 
-  // Not found state
   if (!project) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6">
-        <div className="text-center max-w-md">
-          <div className="w-24 h-24 rounded-full bg-emerald-accent/10 border border-emerald-accent/20 flex items-center justify-center mx-auto mb-8">
-            <span className="text-4xl text-emerald-accent/40">◈</span>
-          </div>
-          <h1 className="text-headline-md text-on-surface mb-3">{t("projects.notFound")}</h1>
-          <p className="text-muted-gray mb-8">{t("projects.notFoundDesc")}</p>
-          <Link href="/#projects" className="btn-primary">
-            {t("projects.backHome")}
+      <section className="flex min-h-[80vh] items-center bg-cobalt px-5 pt-32 pb-20 text-paper sm:px-8">
+        <div className="mx-auto w-full max-w-7xl">
+          <h1 className="site-display max-w-[12ch] text-[clamp(3.4rem,10vw,8rem)]">
+            {t('projects.notFound')}
+          </h1>
+          <p className="mt-6 max-w-[48ch] text-xl text-paper/85">{t('projects.notFoundDesc')}</p>
+          <Link href="/projects" className="pill pill-solid-sun mt-10">
+            {t('v3.work.all')}
           </Link>
         </div>
-      </div>
+      </section>
     );
   }
 
-  const hasDetailSections = project.challenge || project.solution || (project.key_features && project.key_features.length > 0);
+  const hasFeatures = !!project.key_features && project.key_features.length > 0;
 
   return (
-    <main className="min-h-screen flex-grow pt-[104px]">
-      {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-32">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div className="md:col-span-8 flex flex-col gap-[0.75rem] justify-center">
-            {/* Category badge */}
-            {project.category && (
-              <div className="flex items-center gap-3 mb-4">
-                <span className="skill-tag">{project.category}</span>
-              </div>
+    <article>
+      <header className="flow-root bg-cobalt text-paper">
+        <div className="mx-auto max-w-7xl px-5 pt-36 pb-16 sm:px-8 sm:pt-44">
+          <Link
+            href="/projects"
+            className="inline-block text-paper/75 underline-offset-4 hover:text-paper hover:underline"
+          >
+            {t('projects.backToProjects')}
+          </Link>
+          {project.category && (
+            <p className="mt-8 w-max rounded-full bg-sunflower px-4 py-1.5 text-sm font-semibold text-indigo-ink">
+              {project.category}
+            </p>
+          )}
+          <h1 className="site-display mt-6 max-w-[16ch] text-[clamp(3.2rem,9vw,8.5rem)]">
+            {project.title}
+          </h1>
+          {project.description && (
+            <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-paper/85 sm:text-xl">
+              {project.description}
+            </p>
+          )}
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            {project.live_url && (
+              <a
+                href={project.live_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pill pill-solid-sun"
+              >
+                {t('projects.viewLive')}
+              </a>
             )}
-
-            {/* Title */}
-            <h1 className="text-display-lg-mobile md:text-display-lg text-off-white">
-              {project.title}
-            </h1>
-
-            {/* Description */}
-            {project.description && (
-              <p className="text-body-lg text-muted-gray max-w-2xl mt-4">
-                {project.description}
-              </p>
+            {project.github_url && (
+              <a
+                href={project.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pill pill-ghost-light"
+              >
+                {t('projects.viewSource')}
+              </a>
             )}
-
-            {/* Tech stack */}
-            {project.tech_stack && project.tech_stack.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-8">
-                {project.tech_stack.map((tech) => (
-                  <span key={tech} className="skill-tag">{tech}</span>
-                ))}
-              </div>
-            )}
-
-            {/* CTA buttons */}
-            <div className="flex gap-4 mt-8">
-              {project.github_url && (
-                <a
-                  href={project.github_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary flex items-center gap-2"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-                  </svg>
-                  GitHub Repository
-                </a>
-              )}
-              {project.live_url && (
-                <a
-                  href={project.live_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary flex items-center gap-2"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <path d="M15 3h6v6" />
-                    <path d="M10 14 21 3" />
-                  </svg>
-                  {t("projects.viewLive")}
-                </a>
-              )}
-              <Link href="/#projects" className="btn-secondary flex items-center gap-2">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                  <path d="M19 12H5" />
-                  <path d="m12 19-7-7 7-7" />
-                </svg>
-                {t("projects.backToProjects")}
-              </Link>
-            </div>
           </div>
         </div>
-      </section>
 
-      {/* Project Image */}
-      {project.thumbnail_url && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-32">
-          <div className="bg-charcoal-surface border border-border-default rounded-xl overflow-hidden shadow-sm">
-            <div className="relative w-full aspect-video">
+        {project.thumbnail_url && (
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="relative -mb-24 aspect-video overflow-hidden rounded-[2rem] border-4 border-indigo-ink bg-paper shadow-[12px_12px_0_0_#1a1530] sm:-mb-40">
               <Image
                 src={project.thumbnail_url}
                 alt={project.title}
                 fill
-                sizes="(max-width: 768px) 100vw, 1280px"
-                className="object-cover"
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                className="object-cover object-top"
                 priority
               />
             </div>
           </div>
-        </section>
-      )}
+        )}
+      </header>
 
-      {/* Detail Sections — conditional */}
-      {hasDetailSections && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 py-32 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Challenge */}
-          {project.challenge && (
-            <div className="bento-card bg-charcoal-surface border-border-default p-8 flex flex-col gap-[0.75rem] hover:shadow-[0_0_20px_rgba(16,185,129,0.05)] transition-shadow duration-300">
-              <h2 className="text-headline-md text-off-white flex items-center gap-3">
-                <span className="text-emerald-accent">🚩</span>
-                Challenge
-              </h2>
-              <p className="text-body-base text-muted-gray whitespace-pre-line">
-                {project.challenge}
-              </p>
-            </div>
-          )}
+      <div
+        className={`mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-32 ${project.thumbnail_url ? 'pt-40 sm:pt-56' : 'pt-24'}`}
+      >
+        {project.tech_stack && project.tech_stack.length > 0 && (
+          <section className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12">
+            <h2 className="site-display text-4xl lg:col-span-4">{t('projects.techStack')}</h2>
+            <ul className="flex flex-wrap gap-2 lg:col-span-8">
+              {project.tech_stack.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border-2 border-indigo-ink px-4 py-1.5 font-medium"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-          {/* Solution */}
-          {project.solution && (
-            <div className="bento-card bg-charcoal-surface border-border-default p-8 flex flex-col gap-[0.75rem] hover:shadow-[0_0_20px_rgba(16,185,129,0.05)] transition-shadow duration-300">
-              <h2 className="text-headline-md text-off-white flex items-center gap-3">
-                <span className="text-emerald-accent">💡</span>
-                Solution
-              </h2>
-              <p className="text-body-base text-muted-gray whitespace-pre-line">
-                {project.solution}
-              </p>
-            </div>
-          )}
+        {project.challenge && (
+          <section className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12">
+            <h2 className="site-display text-4xl lg:col-span-4">{t('v3.project.challenge')}</h2>
+            <p className="text-lg leading-relaxed whitespace-pre-line text-ink-soft lg:col-span-8">
+              {project.challenge}
+            </p>
+          </section>
+        )}
 
-          {/* Key Features */}
-          {project.key_features && project.key_features.length > 0 && (
-            <div className="md:col-span-2 bento-card bg-charcoal-surface border-border-default p-8 flex flex-col gap-[0.75rem] hover:shadow-[0_0_20px_rgba(16,185,129,0.05)] transition-shadow duration-300 mt-2">
-              <h2 className="text-headline-md text-off-white flex items-center gap-3">
-                <span className="text-emerald-accent">⭐</span>
-                Key Features
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
-                {project.key_features.map((feature, i) => (
-                  <div key={i} className="flex flex-col gap-2">
-                    <h3 className="text-headline-sm text-on-surface">{feature.title}</h3>
-                    <p className="text-body-base text-muted-gray">{feature.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-    </main>
+        {project.solution && (
+          <section className="grid grid-cols-1 gap-6 border-t-2 border-indigo-ink py-10 lg:grid-cols-12">
+            <h2 className="site-display text-4xl lg:col-span-4">{t('v3.project.solution')}</h2>
+            <p className="text-lg leading-relaxed whitespace-pre-line text-ink-soft lg:col-span-8">
+              {project.solution}
+            </p>
+          </section>
+        )}
+
+        {hasFeatures && (
+          <section className="border-t-2 border-indigo-ink pt-10">
+            <h2 className="site-display mb-8 text-4xl">{t('v3.project.features')}</h2>
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {project.key_features!.map((feature, i) => (
+                <li
+                  key={`${feature.title}-${i}`}
+                  className={`rounded-[2rem] border-2 border-indigo-ink p-7 ${
+                    ['bg-paper', 'bg-bubblegum', 'bg-sunflower'][i % 3]
+                  }`}
+                >
+                  <h3 className="site-display text-2xl">{feature.title}</h3>
+                  <p className="mt-3 leading-relaxed">{feature.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div className="mt-16 flex flex-wrap gap-3">
+          <Link href="/projects" className="pill pill-solid-ink">
+            {t('v3.work.all')}
+          </Link>
+          <Link href="/contact" className="pill">
+            {t('v3.nav.letsTalk')}
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }

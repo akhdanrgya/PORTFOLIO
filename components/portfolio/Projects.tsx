@@ -1,169 +1,173 @@
-"use client";
-import { useState } from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import AnimatedSection from "@/components/ui/AnimatedSection";
-import type { Project } from "@/lib/supabase";
-import { useLanguage } from "@/lib/LanguageContext";
+'use client';
+import { useRef, useState, type MouseEvent } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
+import type { Project } from '@/lib/supabase';
+import { useLanguage } from '@/lib/LanguageContext';
 
-export default function Projects({ projects }: { projects: Project[] }) {
+type ProjectListProps = {
+  projects: Project[];
+  /** Max rows to show; omit to show everything. */
+  limit?: number;
+  showViewAll?: boolean;
+  title?: string;
+  /** Hide the section heading (when the page already has an h1). */
+  headingless?: boolean;
+};
+
+/** Featured projects first, keeping the admin-defined order otherwise. */
+export function sortProjects(projects: Project[]): Project[] {
+  return [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
+}
+
+export default function Projects({
+  projects,
+  limit,
+  showViewAll = true,
+  title,
+  headingless = false,
+}: ProjectListProps) {
   const { t } = useLanguage();
-  const categories = [t("projects.all"), ...new Set(projects.map((p) => p.category).filter(Boolean))] as string[];
-  const [activeCategory, setActiveCategory] = useState(t("projects.all"));
+  const listRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState<Project | null>(null);
 
-  const filtered =
-    activeCategory === t("projects.all")
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 300, damping: 30, mass: 0.6 });
+  const springY = useSpring(y, { stiffness: 300, damping: 30, mass: 0.6 });
 
-  const featured = projects.filter((p) => p.featured);
+  const rows =
+    typeof limit === 'number' ? sortProjects(projects).slice(0, limit) : sortProjects(projects);
+
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = listRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    x.set(e.clientX - rect.left);
+    y.set(e.clientY - rect.top);
+  };
 
   return (
-    <section id="projects" className="max-w-7xl mx-auto px-4 sm:px-8 py-32">
-      <AnimatedSection className="text-center mb-16">
-        <h2 className="section-label mb-4">Portfolio</h2>
-        <p className="text-headline-md text-on-surface">
-          Latest <span className="text-emerald-accent border-b-2 border-emerald-accent pb-1">Projects</span>
+    <section id="work" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
+      <div
+        className={`mb-12 flex-wrap items-end justify-between gap-6 sm:mb-16 ${headingless ? 'hidden lg:flex lg:justify-end' : 'flex'}`}
+      >
+        <h2 hidden={headingless} className="site-display text-[clamp(3rem,8vw,7rem)]">
+          {title ?? t('v3.work.title')}
+        </h2>
+        <span className="site-hand hidden -rotate-3 text-3xl text-cobalt lg:block">
+          {t('v3.work.note')} ↓
+        </span>
+      </div>
+
+      {rows.length === 0 ? (
+        <p className="rounded-3xl border-2 border-dashed border-indigo-ink/30 p-10 text-center text-lg text-ink-soft">
+          {t('projects.noProjects')}
         </p>
-      </AnimatedSection>
-
-      {/* Featured projects */}
-      {featured.length > 0 && (
-        <AnimatedSection className="mb-12">
-          <h3 className="font-mono-label text-on-surface-variant uppercase tracking-wider mb-4 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-yellow-400" /> {t("projects.featured")}
-          </h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            {featured.slice(0, 2).map((project) => (
-              <ProjectCard key={project.id} project={project} featured />
-            ))}
-          </div>
-        </AnimatedSection>
-      )}
-
-      {/* Category filter */}
-      {categories.length > 1 && (
-        <AnimatedSection className="flex flex-wrap gap-3 justify-center mb-8">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full font-mono-code transition-all duration-200 ${
-                activeCategory === cat
-                  ? "bg-emerald-accent text-charcoal-deep font-medium"
-                  : "bg-charcoal-surface border border-border-default text-on-surface-variant hover:border-emerald-accent hover:text-emerald-accent"
-              }`}
-            >
-              {cat}
-            </button>
+      ) : (
+        <div
+          ref={listRef}
+          className="relative border-t-2 border-indigo-ink"
+          onMouseMove={handleMove}
+          onMouseLeave={() => setHovered(null)}
+        >
+          {rows.map((project) => (
+            <ProjectRow key={project.id} project={project} onHover={setHovered} />
           ))}
-        </AnimatedSection>
+
+          {/* Cursor-following preview, desktop pointer devices only */}
+          <AnimatePresence>
+            {hovered?.thumbnail_url && (
+              <motion.div
+                key={hovered.id}
+                className="pointer-events-none absolute top-0 left-0 z-20 hidden aspect-[4/3] w-[22rem] overflow-hidden rounded-3xl border-4 border-indigo-ink bg-paper shadow-[8px_8px_0_0_#1a1530] [@media(hover:hover)]:lg:block"
+                style={{ x: springX, y: springY, translateX: '-50%', translateY: '-110%' }}
+                initial={{ opacity: 0, scale: 0.7, rotate: -8 }}
+                animate={{ opacity: 1, scale: 1, rotate: -3 }}
+                exit={{ opacity: 0, scale: 0.7, rotate: 4 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+              >
+                <Image
+                  src={hovered.thumbnail_url}
+                  alt=""
+                  fill
+                  sizes="352px"
+                  className="object-cover object-top"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       )}
 
-      {/* All projects grid */}
-      <AnimatedSection stagger>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filtered.length > 0 ? (
-            filtered.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))
-          ) : (
-            <div className="col-span-3 text-center py-16">
-              <div className="text-5xl mb-4 text-emerald-accent/30">◈</div>
-              <p className="text-muted-gray">{t("projects.noProjects")}</p>
-            </div>
-          )}
+      {showViewAll && rows.length > 0 && (
+        <div className="mt-12 flex justify-center">
+          <Link href="/projects" className="pill pill-solid-ink">
+            {t('v3.work.all')}
+          </Link>
         </div>
-      </AnimatedSection>
+      )}
     </section>
   );
 }
 
-function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+function ProjectRow({ project, onHover }: { project: Project; onHover: (p: Project) => void }) {
   const { t } = useLanguage();
-  const router = useRouter();
+  const year = project.created_at ? new Date(project.created_at).getFullYear() : null;
 
   return (
-    <div
-      onClick={() => router.push(`/projects/${project.id}`)}
-      className={`bento-card p-0 overflow-hidden flex flex-col group cursor-pointer backdrop-blur-md bg-charcoal-surface/80 border-white/5 ${featured ? "md:col-span-1" : ""}`}
+    <Link
+      href={`/projects/${project.id}`}
+      onMouseEnter={() => onHover(project)}
+      onFocus={() => onHover(project)}
+      className="group relative grid grid-cols-1 gap-4 border-b-2 border-indigo-ink py-7 transition-colors duration-300 hover:bg-sunflower focus-visible:bg-sunflower sm:py-9 lg:grid-cols-12 lg:items-center lg:gap-6 lg:px-4"
     >
-      {/* Thumbnail */}
-      <div className="h-48 overflow-hidden bg-charcoal-deep border-b border-border-default relative ring-1 ring-inset ring-white/5">
-        {project.thumbnail_url ? (
+      {project.thumbnail_url && (
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border-2 border-indigo-ink lg:hidden">
           <Image
             src={project.thumbnail_url}
-            alt={project.title}
+            alt=""
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-top opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+            sizes="(max-width: 1024px) 100vw, 0px"
+            className="object-cover object-top"
           />
-        ) : (
-          <div className="w-full h-full bg-charcoal-surface flex items-center justify-center">
-            <span className="text-emerald-accent/20 text-6xl">◈</span>
-          </div>
-        )}
-        {project.category && (
-          <div className="absolute top-4 right-4 bg-charcoal-surface border border-border-default px-2 py-1 rounded text-[10px] font-mono-code text-on-surface-variant uppercase">
-            {project.category}
-          </div>
-        )}
-        {featured && (
-          <div className="absolute top-4 left-4 bg-yellow-500/20 border border-yellow-500/40 px-2 py-1 rounded text-[10px] text-yellow-300 font-medium">
-            ★ Featured
-          </div>
-        )}
-      </div>
-
-      {/* Content */}
-      <div className="flex flex-col flex-grow p-8">
-        <h3 className="text-headline-sm text-on-surface mb-2 group-hover:text-emerald-accent transition-colors">
-          {project.title}
-        </h3>
-        {project.description && (
-          <p className="text-body-base text-on-surface-variant mb-6 flex-grow text-sm line-clamp-2">
-            {project.description}
-          </p>
-        )}
-
-        {/* Tech stack */}
-        {project.tech_stack && project.tech_stack.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.tech_stack.slice(0, 4).map((tech) => (
-              <span key={tech} className="skill-tag text-[11px] py-1">{tech}</span>
-            ))}
-            {project.tech_stack.length > 4 && (
-              <span className="skill-tag text-[11px] py-1">+{project.tech_stack.length - 4}</span>
-            )}
-          </div>
-        )}
-
-        {/* Links */}
-        <div className="flex gap-2 mt-auto">
-          {project.live_url && (
-            <a
-              href={project.live_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="btn-primary px-4 py-2 text-xs flex-1 text-center"
-            >
-              {t("projects.liveDemo")}
-            </a>
-          )}
-          {project.github_url && (
-            <a
-              href={project.github_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="btn-secondary px-4 py-2 text-xs flex-1 text-center"
-            >
-              GitHub
-            </a>
-          )}
         </div>
+      )}
+
+      <h3 className="site-display text-[clamp(2rem,4.6vw,4rem)] transition-transform duration-300 group-hover:translate-x-2 lg:col-span-6">
+        {project.title}
+        {project.featured && (
+          <span className="ml-3 inline-block -translate-y-[0.4em] rounded-full bg-bubblegum px-3 py-1 align-middle text-xs font-semibold tracking-normal text-indigo-ink">
+            {t('projects.featured')}
+          </span>
+        )}
+      </h3>
+
+      <p className="line-clamp-2 text-ink-soft lg:col-span-4">
+        {project.category && (
+          <span className="font-semibold text-indigo-ink">{project.category}. </span>
+        )}
+        {project.tech_stack?.slice(0, 4).join(', ')}
+      </p>
+
+      <div className="flex items-center justify-between gap-4 lg:col-span-2 lg:justify-end">
+        {year && <span className="tabular-nums text-ink-soft">{year}</span>}
+        <span
+          className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-indigo-ink transition-all duration-300 group-hover:-rotate-45 group-hover:bg-indigo-ink group-hover:text-sunflower"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5">
+            <path
+              d="M5 12h14m-6-6 6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }

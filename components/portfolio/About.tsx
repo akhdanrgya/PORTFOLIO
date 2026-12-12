@@ -1,125 +1,127 @@
-"use client";
-import { useState } from "react";
-import AnimatedSection from "@/components/ui/AnimatedSection";
-import type { About } from "@/lib/supabase";
-import { useLanguage } from "@/lib/LanguageContext";
+'use client';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
+import type { About } from '@/lib/supabase';
+import { useLanguage } from '@/lib/LanguageContext';
 
 export default function AboutSection({ about }: { about: About | null }) {
   const { t } = useLanguage();
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const photos = about?.banner_photos ?? [];
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelected(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selected]);
+
+  const facts = [
+    { label: t('about.university'), value: 'Telkom University' },
+    { label: t('about.major'), value: t('about.majorValue') },
+    { label: t('about.role'), value: 'Fullstack Developer' },
+    { label: t('about.startup'), value: 'GokilTech' },
+  ];
 
   return (
-    <section id="about" className="max-w-7xl mx-auto px-4 sm:px-8 py-32">
-      {/* Section header */}
-      <AnimatedSection className="text-center mb-16">
-        <h2 className="section-label mb-4">About Me</h2>
-        <p className="text-headline-md text-on-surface">
-          Who <span className="text-emerald-accent border-b-2 border-emerald-accent pb-1">Am I?</span>
-        </p>
-      </AnimatedSection>
-
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-        {/* Bio card — left */}
-        <AnimatedSection direction="left" className="md:col-span-7">
-          <div className="bento-card backdrop-blur-md bg-charcoal-surface/80 border-white/5 p-8 flex flex-col justify-center">
-            <p className="text-body-lg text-on-surface-variant leading-relaxed">
-              {about?.bio || t("about.bio")}
-            </p>
-            <div className="flex gap-4 mt-8">
-              <a
-                href="https://linkedin.com/in/akhdan-anargya-arisadi-b67100270/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary px-4 py-2 text-xs flex items-center gap-2"
-              >
-                LinkedIn
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <path d="M15 3h6v6" />
-                  <path d="M10 14 21 3" />
-                </svg>
-              </a>
-              <a
-                href="https://github.com/akhdanrgya"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary px-4 py-2 text-xs"
-              >
-                GitHub
-              </a>
-            </div>
-          </div>
-        </AnimatedSection>
-
-        {/* Info cards — right 2×2 */}
-        <AnimatedSection direction="right" className="md:col-span-5">
-          <div className="grid grid-cols-2 gap-[1.5rem]">
-            {[
-              { label: t("about.university"), value: "Telkom University", icon: "🎓" },
-              { label: t("about.major"), value: t("about.majorValue"), icon: "📚" },
-              { label: t("about.role"), value: "Fullstack Dev", icon: "💻" },
-              { label: t("about.startup"), value: "GokilTech", icon: "🚀" },
-            ].map((item) => (
-              <div key={item.label} className="bento-card backdrop-blur-md bg-charcoal-surface/80 border-white/5 p-8 flex flex-col gap-2 items-start">
-                <span className="text-2xl mb-2">{item.icon}</span>
-                <p className="font-mono-code text-on-surface-variant uppercase">{item.label}</p>
-                <p className="text-body-base text-on-surface font-medium">{item.value}</p>
-              </div>
-            ))}
-          </div>
-        </AnimatedSection>
-      </div>
-
-      {/* Gallery (No Title) */}
-      {about?.banner_photos && about.banner_photos.length > 0 && (
-        <AnimatedSection direction="up" className="mt-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {about.banner_photos.map((photo, i) => (
-              <div 
-                key={i} 
-                className="relative aspect-video rounded-2xl overflow-hidden border border-white/5 group cursor-pointer"
-                onClick={() => setSelectedImage(photo)}
-              >
-                <img 
-                  src={photo} 
-                  alt={`Gallery photo ${i + 1}`} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-            ))}
-          </div>
-        </AnimatedSection>
-      )}
-
-      {/* Lightbox Popup */}
-      {selectedImage && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in"
-          onClick={() => setSelectedImage(null)}
-        >
-          <button 
-            className="absolute top-6 right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full backdrop-blur-md transition-all"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedImage(null);
-            }}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-          </button>
-          <div 
-            className="relative flex items-center justify-center max-w-[95vw] max-h-[95vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img 
-              src={selectedImage} 
-              alt="Expanded gallery photo" 
-              className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
-            />
+    <section id="about" className="bg-indigo-ink text-paper">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <h2 className="site-hand mb-6 -rotate-2 text-4xl text-sunflower">
+            {t('about.subtitle')}
+          </h2>
+          <p className="text-[clamp(1.6rem,3.2vw,2.6rem)] leading-[1.25] font-medium tracking-tight">
+            {about?.bio || t('about.bio')}
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="https://linkedin.com/in/akhdan-anargya-arisadi-b67100270/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill pill-solid-sun"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/akhdanrgya"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill pill-ghost-light"
+            >
+              GitHub
+            </a>
+            <Link href="/about" className="pill pill-ghost-light">
+              {t('v3.about.title')}
+            </Link>
           </div>
         </div>
+
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 self-end lg:col-span-4 lg:grid-cols-1">
+          {facts.map((fact) => (
+            <div key={fact.label} className="border-t border-paper/25 pt-4">
+              <dt className="text-sm text-paper/60">{fact.label}</dt>
+              <dd className="site-display mt-1 text-2xl sm:text-3xl">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {photos.length > 0 && (
+        <div className="flex gap-4 overflow-x-auto px-5 pb-24 sm:px-8 [scrollbar-width:none]">
+          {photos.map((photo, i) => (
+            <button
+              key={photo}
+              type="button"
+              onClick={() => setSelected(photo)}
+              className="relative aspect-[4/3] w-[72vw] shrink-0 overflow-hidden rounded-3xl border-4 border-paper transition-transform duration-300 hover:-rotate-2 sm:w-[28rem]"
+              style={{ rotate: `${i % 2 === 0 ? -1.5 : 1.5}deg` }}
+              aria-label={`Open photo ${i + 1}`}
+            >
+              <Image
+                src={photo}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 72vw, 448px"
+                className="object-cover"
+              />
+            </button>
+          ))}
+        </div>
       )}
+
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-indigo-ink/90 p-4 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photo preview"
+          >
+            <button
+              type="button"
+              className="pill pill-solid-sun absolute top-6 right-6"
+              onClick={() => setSelected(null)}
+            >
+              {t('v3.nav.close')}
+            </button>
+            <motion.img
+              src={selected}
+              alt=""
+              className="max-h-[85vh] max-w-full rounded-3xl border-4 border-paper object-contain"
+              initial={{ scale: 0.9, rotate: -3 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0.9, rotate: 3 }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

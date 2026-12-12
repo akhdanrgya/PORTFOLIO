@@ -1,19 +1,15 @@
-import { supabaseServer } from "@/lib/supabaseServer";
-import type { Project } from "@/lib/supabase";
-import type { Metadata } from "next";
-import ProjectDetail from "@/components/portfolio/ProjectDetail";
-import Navbar from "@/components/portfolio/Navbar";
+import { supabaseServer } from '@/lib/supabaseServer';
+import type { Project } from '@/lib/supabase';
+import type { Metadata } from 'next';
+import ProjectDetail from '@/components/portfolio/ProjectDetail';
+import SiteShell from '@/components/site/SiteShell';
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
 async function getProject(id: string): Promise<Project | null> {
-  const { data } = await supabaseServer
-    .from("projects")
-    .select("*")
-    .eq("id", id)
-    .single();
+  const { data } = await supabaseServer.from('projects').select('*').eq('id', id).single();
   return data as Project | null;
 }
 
@@ -22,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject(id);
 
   if (!project) {
-    return { title: "Project Not Found" };
+    return { title: 'Project Not Found' };
   }
 
   return {
@@ -41,9 +37,8 @@ export default async function ProjectPage({ params }: Props) {
   const project = await getProject(id);
 
   return (
-    <>
-      <Navbar />
+    <SiteShell>
       <ProjectDetail project={project} />
-    </>
+    </SiteShell>
   );
 }
